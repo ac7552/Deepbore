@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deepbore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="earth-panel" aria-label="Cross-section of the Earth">
+      <h2>Cross-section</h2>
+      <canvas id="earth" width="240" height="240"></canvas>
+      <ol id="legend"></ol>
+    </section>
+
+    <section id="view-panel">
+      <canvas id="view"></canvas>
+      <div id="layer-card" hidden></div>
+      <div id="fps"></div>
+    </section>
+
+    <aside id="hud">
+      <div class="brand">DEEPBORE</div>
+      <div id="depth" class="big">0 km</div>
+      <div id="where" class="sub">Sediments</div>
+
+      <dl class="readouts">
+        <dt>Outside</dt><dd id="r-temp">15 °C</dd>
+        <dt>Pressure</dt><dd id="r-pressure">0 GPa</dd>
+        <dt>Rock strength</dt><dd id="r-strength">50 MPa</dd>
+        <dt>Speed</dt><dd id="r-speed">0 km/h</dd>
+        <dt>Time</dt><dd id="r-time">0 h 00 m</dd>
+        <dt>Time warp</dt><dd id="r-warp">×60</dd>
+      </dl>
+
+      <div class="bar" id="b-health"><span class="label">Health</span><span class="fill"></span><span class="val"></span></div>
+      <div class="bar" id="b-energy"><span class="label">Energy</span><span class="fill"></span><span class="val"></span></div>
+      <div class="bar" id="b-cabin"><span class="label">Cabin</span><span class="fill"></span><i class="limit"></i><span class="val"></span></div>
+
+      <div class="control">
+        <label for="drill">Drill <b id="drill-val">0%</b> <em id="bit" class="chip">Idle</em></label>
+        <input id="drill" type="range" min="0" max="100" step="1" value="0">
+        <small>↑ ↓ or W S</small>
+      </div>
+      <div class="control">
+        <label for="shield">Heat shield <b id="shield-val">0%</b></label>
+        <input id="shield" type="range" min="0" max="100" step="1" value="0">
+        <small>→ ← or D A</small>
+      </div>
+
+      <h3>Survey ahead</h3>
+      <ul id="survey"></ul>
+
+      <h3>Log</h3>
+      <ul id="log"></ul>
+
+      <p class="keys">Space pause · [ ] time warp · R restart · H help</p>
+    </aside>
+  </main>
+
+  <div id="card" class="overlay">
+    <div class="card">
+      <h1>Deepbore</h1>
+      <p>Drill a ship from the surface to the centre of the Earth, 6,371 km down, through every layer in between.</p>
+      <ul>
+        <li><b>Drill:</b> each rock needs a different amount of power. Too little and the bit stalls; too much and the hull shakes itself apart.</li>
+        <li><b>Heat shield:</b> it gets hotter the deeper you go, up to 5,400 °C at the centre. Keep the cabin under 45 °C.</li>
+        <li><b>Energy:</b> drill and shield both draw on one store. Run dry and you're stranded.</li>
+        <li><b>Health:</b> heat and shaking wear the ship down. At zero, the dig is over.</li>
+      </ul>
+      <p class="hint">The survey shows hard bands and hot pockets before you reach them.</p>
+      <button id="go" type="button">Start drilling</button>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

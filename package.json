@@ -1,0 +1,13 @@
+{
+  "name": "deepbore",
+  "private": true,
+  "type": "module",
+  "description": "Drill a ship from the surface to the centre of the Earth, through every layer, in the browser. No AI.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8811"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
